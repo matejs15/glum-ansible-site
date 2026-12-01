@@ -1,0 +1,69 @@
+---
+- name: Konfigurace NFS serveru
+  hosts: glum
+  become: true
+
+  tasks:
+    - name: Instalace balicku
+      ansible.builtin.dnf:
+        name:
+          - nfs-utils
+          - firewalld
+          - python3-firewall
+        state: present
+
+    - name: Vytvoreni hlavniho adresare
+      ansible.builtin.file:
+        path: /srv/nfs
+        state: directory
+        mode: "0755"
+
+    - name: Vytvoreni sdileneho adresare
+      ansible.builtin.file:
+        path: "{{ nfs_export_path }}"
+        state: directory
+        owner: "{{ nfs_owner_uid }}"
+        group: "{{ nfs_owner_gid }}"
+        mode: "0750"
+
+    - name: Vytvoreni konfigurace exportu
+      ansible.builtin.template:
+        src: ../templates/nfs.exports.j2
+        dest: /etc/exports.d/ansible-nfs.exports
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Aktualizace NFS exportu
+
+    - name: Spusteni firewalld
+      ansible.builtin.systemd_service:
+        name: firewalld
+        state: started
+        enabled: true
+
+    - name: Povoleni NFS pouze pro sit TUL
+      ansible.posix.firewalld:
+        zone: "{{ nfs_firewall_zone }}"
+        service: nfs
+        permanent: true
+        immediate: true
+        state: enabled
+
+    - name: Zakazani NFS ve verejne zone
+      ansible.posix.firewalld:
+        zone: public
+        service: nfs
+        permanent: true
+        immediate: true
+        state: disabled
+
+    - name: Spusteni NFS serveru
+      ansible.builtin.systemd_service:
+        name: nfs-server
+        state: started
+        enabled: true
+
+  handlers:
+    - name: Aktualizace NFS exportu
+      ansible.builtin.command:
+        cmd: exportfs -ra

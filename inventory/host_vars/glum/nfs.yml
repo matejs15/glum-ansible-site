@@ -1,0 +1,25 @@
+---
+# Kdo se může připojit k tvému NFS serveru
+nfs_allowed_host: "thorin.nti.tul.cz"
+
+# NFS server, ke kterému se připojuješ ty
+nfs_peer_host: "fili.nti.tul.cz"
+
+# Tvoje sdílená složka na glum
+nfs_export_path: /srv/nfs/sdileni
+
+# Sdílená složka kolegy na fili
+nfs_remote_path: /srv/nfs/share
+
+# Kam připojíš složku kolegy na glum
+nfs_mount_path: /mnt/nfs_kolega
+
+# Vlastník tvé sdílené složky
+nfs_owner_uid: 1000
+nfs_owner_gid: 1000
+
+# Firewall
+nfs_firewall_zone: home
+
+# Nastavení NFS exportu
+nfs_export_options: rw,sync,no_subtree_check,root_squash
