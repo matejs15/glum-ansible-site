@@ -13,8 +13,5 @@
 - name: Import samba
   ansible.builtin.import_playbook: playbooks/samba.yml
 
-- name: Import NFS server
-  ansible.builtin.import_playbook: playbooks/nfs-server.yml
-
-- name: Import NFS client
-  ansible.builtin.import_playbook: playbooks/nfs-client.yml
+- import_playbook: playbooks/nfs-server.yml
+- import_playbook: playbooks/nfs-client.yml

@@ -1,24 +1,23 @@
 ---
-- name: Konfigurace NFS klienta
+- name: Configure NFS client
   hosts: glum
   become: true
 
   tasks:
-    - name: Instalace NFS klienta
+    - name: Install NFS packages
       ansible.builtin.dnf:
         name: nfs-utils
         state: present
 
-    - name: Vytvoreni adresare pro pripojeni
+    - name: Create mount directory
       ansible.builtin.file:
         path: "{{ nfs_mount_path }}"
         state: directory
-        mode: "0755"
 
-    - name: Pripojeni NFS slozky kolegy
+    - name: Mount remote NFS directory
       ansible.posix.mount:
         path: "{{ nfs_mount_path }}"
-        src: "{{ nfs_peer_host }}:{{ nfs_remote_path }}"
+        src: "{{ nfs_remote_server }}:{{ nfs_remote_path }}"
         fstype: nfs
-        opts: rw,vers=4,_netdev
-        state: mounted
+        opts: rw,_netdev
+        state: mounteds

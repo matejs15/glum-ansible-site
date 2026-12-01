@@ -1,2 +1,0 @@
-[servers]
-glum ansible_connection=local
