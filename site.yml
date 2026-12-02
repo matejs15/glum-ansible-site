@@ -15,3 +15,6 @@
 
 - import_playbook: playbooks/nfs-server.yml
 - import_playbook: playbooks/nfs-client.yml
+
+- name: Import Docker playbook
+  ansible.builtin.import_playbook: playbooks/docker.yml

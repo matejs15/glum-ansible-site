@@ -1,0 +1,25 @@
+---
+docker_repo_url: https://download.docker.com/linux/rocky/docker-ce.repo
+
+docker_gpg_key: https://download.docker.com/linux/rocky/gpg
+
+docker_gpg_fingerprint: "060A61C51B558A7F742B77AAC52FEB6B621E9F35"
+
+docker_packages:
+  - docker-ce
+  - docker-ce-cli
+  - containerd.io
+  - docker-buildx-plugin
+  - docker-compose-plugin
+
+docker_conflicting_packages:
+  - docker
+  - docker-client
+  - docker-client-latest
+  - docker-common
+  - docker-latest
+  - docker-latest-logrotate
+  - docker-logrotate
+  - docker-engine
+  - podman
+  - runc

@@ -19,5 +19,5 @@
         path: "{{ nfs_mount_path }}"
         src: "{{ nfs_remote_server }}:{{ nfs_remote_path }}"
         fstype: nfs
-        opts: rw,_netdev
-        state: mounteds
+        opts: rw,_netdev,vers=4
+        state: mounted

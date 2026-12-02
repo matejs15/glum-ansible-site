@@ -1,0 +1,36 @@
+
+PLAY [Configure Docker] ********************************************************
+
+TASK [Gathering Facts] *********************************************************
+[WARNING]: Host 'glum' is using the discovered Python interpreter at '/usr/bin/python3.12', but future installation of another Python interpreter could cause a different interpreter to be discovered. See https://docs.ansible.com/ansible-core/2.22/reference_appendices/interpreter_discovery.html for more information.
+ok: [glum]
+
+TASK [docker : Remove conflicting packages] ************************************
+ok: [glum]
+
+TASK [docker : Install required packages] **************************************
+ok: [glum]
+
+TASK [docker : Import Docker GPG key] ******************************************
+ok: [glum]
+
+TASK [docker : Add Docker repository] ******************************************
+ok: [glum]
+
+TASK [docker : Install Docker Engine] ******************************************
+ok: [glum]
+
+TASK [docker : Enable and start Docker] ****************************************
+ok: [glum]
+
+TASK [docker : Apply Docker handlers] ******************************************
+
+TASK [Allow Docker demo port in firewall] **************************************
+ok: [glum]
+
+TASK [Start Nginx demo container] **********************************************
+ok: [glum]
+
+PLAY RECAP *********************************************************************
+glum                       : ok=9    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

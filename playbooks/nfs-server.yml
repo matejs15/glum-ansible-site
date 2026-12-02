@@ -17,6 +17,12 @@
         group: root
         mode: '0777'
 
+    - name: Remove old NFS export
+      ansible.builtin.file:
+        path: /etc/exports.d/ansible-nfs.exports
+        state: absent
+      notify: Reload NFS exports
+
     - name: Configure NFS export
       ansible.builtin.copy:
         dest: /etc/exports.d/share.exports

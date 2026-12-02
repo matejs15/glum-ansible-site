@@ -1,0 +1,8 @@
+---
+docker_remove_conflicting_packages: true
+
+docker_demo_name: nginx-hello
+docker_demo_image: nginxdemos/hello:latest
+docker_demo_port: 8080
+
+docker_firewall_zone: home
